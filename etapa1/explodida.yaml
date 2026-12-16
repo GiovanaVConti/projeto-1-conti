@@ -1,4 +1,5 @@
 # Vista explodida CONCEITUAL do patch inteiro.
+# Arranjo (ordem das camadas e posições) aprovado pela CTO em 16/12/2026. Medidas ainda provisórias.
 # Tudo aqui é estimativa ou recomendação de posição, salvo indicação.
 # Medidas dos chips vêm de componentes.yaml. Coordenadas em mm, origem no centro da PCB.
 # x+ = direita, y+ = em direção à cabeça do usuário. Face "pele" = face inferior da PCB.
