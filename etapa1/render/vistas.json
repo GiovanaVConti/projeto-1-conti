@@ -1,0 +1,292 @@
+[
+ {
+  "arquivo": "atlas_explodida_limpa.png",
+  "w": 2400,
+  "h": 2400,
+  "vista": "explodida",
+  "dist": 360
+ },
+ {
+  "arquivo": "atlas_explodida_legendas.png",
+  "w": 3000,
+  "h": 2400,
+  "vista": "explodida",
+  "dist": 360,
+  "legendas": true,
+  "titulo": "Limen Atlas · vista explodida conceitual",
+  "subtitulo": "Patch inteiro, de fora (tampa) para a pele (adesivo). Escala real em mm.",
+  "rodape": "Conceitual: tampa, base, eletrodos e adesivo com espessuras estimadas. Chips: dados verificados (TI, Bosch), do documento interno ou provisórios (ver componentes.yaml).|Trilhas de sinal não representadas; o meandro da antena é ilustrativo.",
+  "rotulos": [
+   {
+    "a": "tampa",
+    "t": "Tampa externa",
+    "s": "Ø50 mm, parede 0,8 mm · estimativa",
+    "lado": "auto",
+    "y": 0.17
+   },
+   {
+    "a": "bateria_402020",
+    "t": "Bateria Li-Po 402020",
+    "s": "20 × 20 × 4 mm (+0,4 inchaço) · doc. interno",
+    "lado": "auto",
+    "y": 0.33
+   },
+   {
+    "a": "PCB",
+    "t": "PCB redonda",
+    "s": "Ø46 × 0,8 mm, 4 camadas · hipótese",
+    "lado": "auto",
+    "y": 0.5
+   },
+   {
+    "a": "janela_optica",
+    "t": "Base com janela óptica",
+    "s": "Ø50 × 0,8 mm, janela 12 × 5 mm · estimativa",
+    "lado": "auto",
+    "y": 0.62
+   },
+   {
+    "a": "eletrodo_2_hidrogel",
+    "t": "Eletrodos Ag/AgCl + hidrogel",
+    "s": "Ø10 mm, 34 mm entre centros · estimativa",
+    "lado": "auto",
+    "y": 0.73
+   },
+   {
+    "a": "adesivo",
+    "t": "Adesivo de silicone",
+    "s": "Ø56 × 0,3 mm · estimativa",
+    "lado": "auto",
+    "y": 0.84
+   },
+   {
+    "a": "PCB_area_livre_antena",
+    "t": "Antena BLE em trilha",
+    "s": "área livre de cobre na borda · provisório",
+    "lado": "auto",
+    "y": 0.36
+   },
+   {
+    "a": "nrf52832",
+    "t": "nRF52832 (BLE)",
+    "s": "WLCSP · provisório, aguarda datasheet",
+    "lado": "auto",
+    "y": 0.45
+   },
+   {
+    "a": "bq25125",
+    "t": "BQ25125 carga + regulador",
+    "s": "2,56 × 2,50 × 0,50 mm · verificado",
+    "lado": "auto",
+    "y": 0.54
+   },
+   {
+    "a": "bq2970",
+    "t": "BQ2970 proteção da bateria",
+    "s": "1,55 × 1,55 × 0,80 mm · verificado",
+    "lado": "auto",
+    "y": 0.27
+   },
+   {
+    "a": "contato_carga_1",
+    "t": "Contatos da base de recarga",
+    "s": "2 pads para pino pogo · provisório",
+    "lado": "auto",
+    "y": 0.63
+   }
+  ]
+ },
+ {
+  "arquivo": "atlas_explodida_baixo_legendas.png",
+  "w": 3000,
+  "h": 2400,
+  "vista": "explodida_baixo",
+  "dist": 360,
+  "legendas": true,
+  "titulo": "Limen Atlas · vista explodida de baixo (lado da pele)",
+  "subtitulo": "Mostra os sensores na face da PCB voltada para a pele.",
+  "rodape": "Conceitual: tampa, base, eletrodos e adesivo com espessuras estimadas. Chips: dados verificados (TI, Bosch), do documento interno ou provisórios (ver componentes.yaml).|Trilhas de sinal não representadas.",
+  "rotulos": [
+   {
+    "a": "max86141",
+    "t": "PPG: MAX86141 + óptica",
+    "s": "2 LEDs + 2 fotodiodos · doc. interno / provisório",
+    "lado": "auto",
+    "y": 0.3
+   },
+   {
+    "a": "tmp117",
+    "t": "TMP117 temperatura da pele",
+    "s": "2,10 × 2,10 × 0,80 mm · verificado",
+    "lado": "auto",
+    "y": 0.3
+   },
+   {
+    "a": "max30001",
+    "t": "MAX30001 ECG + respiração",
+    "s": "WLP · provisório, aguarda datasheet",
+    "lado": "auto",
+    "y": 0.42
+   },
+   {
+    "a": "adxl362",
+    "t": "ADXL362 acelerômetro",
+    "s": "3,00 × 3,25 × 1,06 mm · doc. interno",
+    "lado": "auto",
+    "y": 0.42
+   },
+   {
+    "a": "PCB_pad_eletrodo_1",
+    "t": "Pads dos eletrodos na PCB",
+    "s": "Ø6 mm, ligação por snap · estimativa",
+    "lado": "auto",
+    "y": 0.54
+   },
+   {
+    "a": "janela_optica",
+    "t": "Janela óptica",
+    "s": "12 × 5 mm sobre LEDs e fotodiodos · estimativa",
+    "lado": "auto",
+    "y": 0.58
+   },
+   {
+    "a": "eletrodo_1_hidrogel",
+    "t": "Eletrodos Ag/AgCl + hidrogel",
+    "s": "Ø10 mm · estimativa",
+    "lado": "auto",
+    "y": 0.7
+   },
+   {
+    "a": "adesivo",
+    "t": "Adesivo de silicone",
+    "s": "Ø56 mm, recortes para janela e eletrodos",
+    "lado": "auto",
+    "y": 0.8
+   }
+  ]
+ },
+ {
+  "arquivo": "pcb_face_oposta.png",
+  "w": 3000,
+  "h": 2000,
+  "vista": "pcb_topo",
+  "meia": 30,
+  "legendas": true,
+  "titulo": "PCB · face oposta à pele (vista de cima)",
+  "subtitulo": "Ø46 mm. Bateria apoiada na área tracejada.",
+  "rodape": "Posições = recomendação para estudo de volume. Passivos 0402 em escala. Trilhas não representadas.",
+  "rotulos": [
+   {
+    "a": "nrf52832",
+    "t": "nRF52832",
+    "s": "provisório",
+    "lado": "auto",
+    "y": 0.4
+   },
+   {
+    "a": "cristal_32m",
+    "t": "Cristal 32 MHz",
+    "s": "provisório",
+    "lado": "auto",
+    "y": 0.28
+   },
+   {
+    "a": "bq2970",
+    "t": "BQ2970 + MOSFET duplo",
+    "s": "verificado / provisório",
+    "lado": "auto",
+    "y": 0.18
+   },
+   {
+    "a": "PCB_area_livre_antena",
+    "t": "Antena BLE + área livre",
+    "s": "provisório",
+    "lado": "auto",
+    "y": 0.52
+   },
+   {
+    "a": "indutor_nrf",
+    "t": "Indutor DC/DC nRF52",
+    "s": "provisório",
+    "lado": "auto",
+    "y": 0.62
+   },
+   {
+    "a": "bq25125",
+    "t": "BQ25125 + indutor 2,2 µH",
+    "s": "verificado",
+    "lado": "auto",
+    "y": 0.74
+   },
+   {
+    "a": "contato_carga_2",
+    "t": "Contatos de recarga",
+    "s": "provisório",
+    "lado": "auto",
+    "y": 0.8
+   }
+  ]
+ },
+ {
+  "arquivo": "pcb_face_pele.png",
+  "w": 3000,
+  "h": 2000,
+  "vista": "pcb_pele",
+  "meia": 30,
+  "legendas": true,
+  "titulo": "PCB · face da pele (vista de baixo, espelhada)",
+  "subtitulo": "Ø46 mm. Vista como a pele vê a placa: esquerda e direita trocadas em relação à face oposta.",
+  "rodape": "Posições = recomendação para estudo de volume. Passivos 0402 em escala. Trilhas não representadas.",
+  "rotulos": [
+   {
+    "a": "tmp117",
+    "t": "TMP117",
+    "s": "verificado · longe de nRF52 e BQ25125",
+    "lado": "auto",
+    "y": 0.32
+   },
+   {
+    "a": "adxl362",
+    "t": "ADXL362",
+    "s": "doc. interno",
+    "lado": "auto",
+    "y": 0.66
+   },
+   {
+    "a": "PCB_pad_eletrodo_1",
+    "t": "Pad eletrodo 1",
+    "s": "estimativa",
+    "lado": "auto",
+    "y": 0.18
+   },
+   {
+    "a": "max30001",
+    "t": "MAX30001 (ECG)",
+    "s": "provisório · entre os dois eletrodos",
+    "lado": "auto",
+    "y": 0.4
+   },
+   {
+    "a": "fotodiodo_ppg_1",
+    "t": "LEDs + fotodiodos PPG",
+    "s": "provisório",
+    "lado": "auto",
+    "y": 0.52
+   },
+   {
+    "a": "max86141",
+    "t": "MAX86141",
+    "s": "doc. interno",
+    "lado": "auto",
+    "y": 0.64
+   },
+   {
+    "a": "PCB_pad_eletrodo_2",
+    "t": "Pad eletrodo 2",
+    "s": "estimativa",
+    "lado": "auto",
+    "y": 0.82
+   }
+  ]
+ }
+]

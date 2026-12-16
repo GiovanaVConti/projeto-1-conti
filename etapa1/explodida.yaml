@@ -1,0 +1,84 @@
+# Vista explodida CONCEITUAL do patch inteiro.
+# Tudo aqui é estimativa ou recomendação de posição, salvo indicação.
+# Medidas dos chips vêm de componentes.yaml. Coordenadas em mm, origem no centro da PCB.
+# x+ = direita, y+ = em direção à cabeça do usuário. Face "pele" = face inferior da PCB.
+
+pcb:
+  diametro: 46.0          # hipótese do meio (44/46/48) - estimativa
+  espessura: 0.8          # 4 camadas - premissa
+  status: estimativa
+
+# Explosão: distância vertical entre camadas na vista (não é medida do produto)
+explosao_mm: 15.0
+
+camadas:   # de cima (lado de fora) para baixo (pele). Espessuras = estimativa.
+  - id: tampa
+    nome: Tampa externa
+    tipo: casca
+    diametro: 50.0
+    # altura calculada no script: bateria + inchaço + folga + parede
+    parede: 0.8
+    cor: [0.86, 0.76, 0.66]
+  - id: bateria
+    nome: Bateria Li-Po 402020
+    tipo: bateria
+    centro: [3.0, 0.0]
+    cor: [0.78, 0.79, 0.81]
+  - id: pcb
+    nome: PCB com componentes
+    tipo: pcb
+  - id: base
+    nome: Base com janela óptica
+    tipo: base
+    diametro: 50.0
+    espessura: 0.8
+    janela: {centro: [0.0, 0.0], tamanho: [12.0, 5.0]}
+    cor: [0.80, 0.70, 0.60]
+  - id: eletrodos
+    nome: Eletrodos Ag/AgCl com hidrogel
+    tipo: eletrodos
+    diametro: 10.0
+    espessura: 1.0
+    posicoes: [[0.0, 17.0], [0.0, -17.0]]
+    cor: [0.16, 0.42, 0.80]
+  - id: adesivo
+    nome: Adesivo de silicone
+    tipo: adesivo
+    diametro: 56.0
+    espessura: 0.3
+    cor: [0.93, 0.88, 0.80]
+
+# Posição dos componentes (recomendação). rot em graus.
+posicoes:
+  pele:   # face inferior, voltada à pele
+    - {id: led_ppg, x: 0.0, y: 0.6, rot: 0, nome: "LED vermelho"}
+    - {id: led_ppg, x: 0.0, y: -0.6, rot: 0, nome: "LED infravermelho"}
+    - {id: fotodiodo_ppg, x: -4.0, y: 0.0, rot: 0, nome: "Fotodiodo 1"}
+    - {id: fotodiodo_ppg, x: 4.0, y: 0.0, rot: 0, nome: "Fotodiodo 2"}
+    - {id: max86141, x: 0.0, y: -5.0, rot: 0, passivos: abaixo}
+    - {id: max30001, x: -9.0, y: 0.0, rot: 0, passivos: esquerda}
+    - {id: adxl362, x: 7.0, y: -9.0, rot: 0, passivos: direita}
+    - {id: tmp117, x: 14.0, y: 7.0, rot: 0, passivos: direita}
+  oposta: # face superior, voltada para fora
+    - {id: antena_trilha, x: -20.0, y: 0.0, rot: 90}
+    - {id: nrf52832, x: -12.5, y: 1.0, rot: 0, passivos: acima}
+    - {id: cristal_32m, x: -12.5, y: 5.6, rot: 0}
+    - {id: cristal_32k, x: -15.4, y: -2.2, rot: 90}
+    - {id: indutor_nrf, x: -10.2, y: -2.6, rot: 0}
+    - {id: bq25125, x: -11.5, y: -9.5, rot: 0, passivos: abaixo}
+    - {id: indutor_bq25125, x: -8.6, y: -9.5, rot: 90}
+    - {id: bq2970, x: -9.5, y: 10.0, rot: 0, passivos: acima}
+    - {id: mosfet_protecao, x: -12.4, y: 10.0, rot: 0}
+    - {id: contato_carga, x: 0.0, y: -16.0, rot: 0}
+    - {id: contato_carga, x: 6.0, y: -16.0, rot: 0}
+
+# Zona livre de cobre da antena (as duas faces), estimativa
+antena_area_livre: {x0: -23.0, x1: -17.5, y0: -8.0, y1: 8.0}
+
+# Pads da PCB para os snaps dos eletrodos (face da pele), estimativa
+pads_eletrodo: {diametro: 6.0, posicoes: [[0.0, 17.0], [0.0, -17.0]]}
+
+# Passivos 0402 por chip quando o datasheet foi lido (verificado) - os outros usam passivos_provisorios
+passivos_por_chip: {tmp117: 1, bq25125: 10, bq2970: 3}
+# Sem datasheet lido: contagem provisória
+passivos_provisorios: {adxl362: 2}

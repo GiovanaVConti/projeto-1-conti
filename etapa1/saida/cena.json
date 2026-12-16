@@ -1,0 +1,575 @@
+{
+ "pecas": [
+  {
+   "nome": "PCB",
+   "status": "estimativa",
+   "camada": "pcb"
+  },
+  {
+   "nome": "PCB_area_livre_antena",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "PCB_pad_eletrodo_1",
+   "status": "estimativa",
+   "camada": "pcb"
+  },
+  {
+   "nome": "PCB_pad_eletrodo_2",
+   "status": "estimativa",
+   "camada": "pcb"
+  },
+  {
+   "nome": "led_ppg_1",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "led_ppg_2",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "fotodiodo_ppg_1",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "fotodiodo_ppg_2",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "max86141",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "max86141_passivo_1",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "max86141_passivo_2",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "max86141_passivo_3",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "max86141_passivo_4",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "max86141_passivo_5",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "max86141_passivo_6",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "max30001",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "max30001_passivo_1",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "max30001_passivo_2",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "max30001_passivo_3",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "max30001_passivo_4",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "max30001_passivo_5",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "max30001_passivo_6",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "max30001_passivo_7",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "max30001_passivo_8",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "max30001_passivo_9",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "max30001_passivo_10",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "adxl362",
+   "status": "doc_interno",
+   "camada": "pcb"
+  },
+  {
+   "nome": "adxl362_passivo_1",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "adxl362_passivo_2",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "tmp117",
+   "status": "verificado",
+   "camada": "pcb"
+  },
+  {
+   "nome": "tmp117_passivo_1",
+   "status": "verificado",
+   "camada": "pcb"
+  },
+  {
+   "nome": "nrf52832",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "nrf52832_passivo_1",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "nrf52832_passivo_2",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "nrf52832_passivo_3",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "nrf52832_passivo_4",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "nrf52832_passivo_5",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "nrf52832_passivo_6",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "nrf52832_passivo_7",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "nrf52832_passivo_8",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "nrf52832_passivo_9",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "nrf52832_passivo_10",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "cristal_32m",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "cristal_32k",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "indutor_nrf",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "bq25125",
+   "status": "verificado",
+   "camada": "pcb"
+  },
+  {
+   "nome": "bq25125_passivo_1",
+   "status": "verificado",
+   "camada": "pcb"
+  },
+  {
+   "nome": "bq25125_passivo_2",
+   "status": "verificado",
+   "camada": "pcb"
+  },
+  {
+   "nome": "bq25125_passivo_3",
+   "status": "verificado",
+   "camada": "pcb"
+  },
+  {
+   "nome": "bq25125_passivo_4",
+   "status": "verificado",
+   "camada": "pcb"
+  },
+  {
+   "nome": "bq25125_passivo_5",
+   "status": "verificado",
+   "camada": "pcb"
+  },
+  {
+   "nome": "bq25125_passivo_6",
+   "status": "verificado",
+   "camada": "pcb"
+  },
+  {
+   "nome": "bq25125_passivo_7",
+   "status": "verificado",
+   "camada": "pcb"
+  },
+  {
+   "nome": "bq25125_passivo_8",
+   "status": "verificado",
+   "camada": "pcb"
+  },
+  {
+   "nome": "bq25125_passivo_9",
+   "status": "verificado",
+   "camada": "pcb"
+  },
+  {
+   "nome": "bq25125_passivo_10",
+   "status": "verificado",
+   "camada": "pcb"
+  },
+  {
+   "nome": "indutor_bq25125",
+   "status": "verificado",
+   "camada": "pcb"
+  },
+  {
+   "nome": "bq2970",
+   "status": "verificado",
+   "camada": "pcb"
+  },
+  {
+   "nome": "bq2970_passivo_1",
+   "status": "verificado",
+   "camada": "pcb"
+  },
+  {
+   "nome": "bq2970_passivo_2",
+   "status": "verificado",
+   "camada": "pcb"
+  },
+  {
+   "nome": "bq2970_passivo_3",
+   "status": "verificado",
+   "camada": "pcb"
+  },
+  {
+   "nome": "mosfet_protecao",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "contato_carga_1",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "contato_carga_2",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "antena_trilha_meandro",
+   "status": "provisorio",
+   "camada": "pcb"
+  },
+  {
+   "nome": "bateria_402020",
+   "status": "doc_interno",
+   "camada": "bateria"
+  },
+  {
+   "nome": "bateria_aba_1",
+   "status": "estimativa",
+   "camada": "bateria"
+  },
+  {
+   "nome": "bateria_aba_2",
+   "status": "estimativa",
+   "camada": "bateria"
+  },
+  {
+   "nome": "tampa",
+   "status": "estimativa",
+   "camada": "tampa"
+  },
+  {
+   "nome": "base",
+   "status": "estimativa",
+   "camada": "base"
+  },
+  {
+   "nome": "janela_optica",
+   "status": "estimativa",
+   "camada": "base"
+  },
+  {
+   "nome": "eletrodo_1_hidrogel",
+   "status": "estimativa",
+   "camada": "eletrodos"
+  },
+  {
+   "nome": "eletrodo_1_snap",
+   "status": "estimativa",
+   "camada": "eletrodos"
+  },
+  {
+   "nome": "eletrodo_2_hidrogel",
+   "status": "estimativa",
+   "camada": "eletrodos"
+  },
+  {
+   "nome": "eletrodo_2_snap",
+   "status": "estimativa",
+   "camada": "eletrodos"
+  },
+  {
+   "nome": "adesivo",
+   "status": "estimativa",
+   "camada": "adesivo"
+  }
+ ],
+ "ancoras": {
+  "PCB": [
+   16.099999999999998,
+   -16.099999999999998,
+   0.8
+  ],
+  "PCB_area_livre_antena": [
+   -20.25,
+   0,
+   0.8
+  ],
+  "PCB_pad_eletrodo_1": [
+   0.0,
+   17.0,
+   -0.035
+  ],
+  "PCB_pad_eletrodo_2": [
+   0.0,
+   -17.0,
+   -0.035
+  ],
+  "led_ppg_1": [
+   0.0,
+   0.6,
+   -0.6
+  ],
+  "led_ppg_2": [
+   0.0,
+   -0.6,
+   -0.6
+  ],
+  "fotodiodo_ppg_1": [
+   -4.0,
+   0.0,
+   -0.6
+  ],
+  "fotodiodo_ppg_2": [
+   4.0,
+   0.0,
+   -0.6
+  ],
+  "max86141": [
+   0.0,
+   -5.0,
+   -0.65
+  ],
+  "max30001": [
+   -9.0,
+   0.0,
+   -0.65
+  ],
+  "adxl362": [
+   7.0,
+   -9.0,
+   -1.06
+  ],
+  "tmp117": [
+   14.0,
+   7.0,
+   -0.8
+  ],
+  "antena_trilha": [
+   -20.0,
+   0.0,
+   0.8350000000000001
+  ],
+  "nrf52832": [
+   -12.5,
+   1.0,
+   1.3
+  ],
+  "cristal_32m": [
+   -12.5,
+   5.6,
+   1.4
+  ],
+  "cristal_32k": [
+   -15.4,
+   -2.2,
+   1.3
+  ],
+  "indutor_nrf": [
+   -10.2,
+   -2.6,
+   1.6
+  ],
+  "bq25125": [
+   -11.5,
+   -9.5,
+   1.3
+  ],
+  "indutor_bq25125": [
+   -8.6,
+   -9.5,
+   1.6
+  ],
+  "bq2970": [
+   -9.5,
+   10.0,
+   1.6
+  ],
+  "mosfet_protecao": [
+   -12.4,
+   10.0,
+   1.3
+  ],
+  "contato_carga_1": [
+   0.0,
+   -16.0,
+   0.8500000000000001
+  ],
+  "contato_carga_2": [
+   6.0,
+   -16.0,
+   0.8500000000000001
+  ],
+  "bateria_402020": [
+   3.0,
+   0.0,
+   21.3
+  ],
+  "tampa": [
+   13.750000000000002,
+   13.750000000000002,
+   39.9
+  ],
+  "base": [
+   18.75,
+   -12.5,
+   -16.26
+  ],
+  "janela_optica": [
+   6.0,
+   0.0,
+   -16.26
+  ],
+  "eletrodo_1_hidrogel": [
+   0.0,
+   17.0,
+   -32.36
+  ],
+  "eletrodo_2_hidrogel": [
+   0.0,
+   -17.0,
+   -32.36
+  ],
+  "adesivo": [
+   22.400000000000002,
+   12.6,
+   -45.56
+  ]
+ },
+ "espessuras_mm": {
+  "componentes_face_pele_max": 1.06,
+  "pcb": 0.8,
+  "bateria_com_inchaco": 4.4,
+  "componentes_face_oposta_max_fora_bateria": 0.8,
+  "pilha_pcb_componentes_bateria": 6.26,
+  "patch_adesivo_ate_topo_tampa": 8.56,
+  "patch_eletrodo_ate_topo_tampa": 9.26,
+  "premissas": {
+   "folga_plastico": 0.2,
+   "parede_tampa": 0.8,
+   "base": 0.8,
+   "adesivo": 0.3,
+   "eletrodo": 1.0
+  }
+ },
+ "camadas": {
+  "tampa": "Tampa externa",
+  "bateria": "Bateria Li-Po 402020",
+  "pcb": "PCB com componentes",
+  "base": "Base com janela óptica",
+  "eletrodos": "Eletrodos Ag/AgCl com hidrogel",
+  "adesivo": "Adesivo de silicone"
+ },
+ "contorno_bateria": [
+  -7.0,
+  -10.0,
+  13.0,
+  10.0
+ ],
+ "pcb_diametro": 46.0,
+ "dz": {
+  "tampa": 34.5,
+  "bateria": 16.5,
+  "pcb": 0.0,
+  "base": -15.0,
+  "eletrodos": -30.0,
+  "adesivo": -43.5
+ }
+}

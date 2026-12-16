@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+ html,body{margin:0;background:#eeece8;overflow:hidden;font-family:"DejaVu Sans",Arial,sans-serif}
+ #ov{position:absolute;left:0;top:0;pointer-events:none}
+</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+</head><body>
+<canvas id="ov"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const P = new URLSearchParams(location.search);
+const W = +P.get('w') || 1600, H = +P.get('h') || 1600;
+const vista = P.get('vista') || 'explodida';
+const legendas = P.get('legendas') === '1';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xeeece8);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+
+const key = new THREE.DirectionalLight(0xffffff, 1.6);
+key.position.set(60, 140, 80); key.castShadow = true;
+key.shadow.mapSize.set(4096, 4096); key.shadow.radius = 6; key.shadow.bias = -0.0004;
+Object.assign(key.shadow.camera, { left: -90, right: 90, top: 90, bottom: -90, near: 1, far: 400 });
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xfff4e8, 0.5); fill.position.set(-90, 40, -30); scene.add(fill);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d4cc, 0.35));
+
+const cena = await (await fetch('/saida/cena.json')).json();
+const gltf = await new GLTFLoader().loadAsync('/saida/atlas_explodida.glb');
+const root = gltf.scene;
+
+// acabamento por tipo de peça (só aparência)
+root.traverse(o => {
+  if (!o.isMesh) return;
+  o.castShadow = true; o.receiveShadow = true;
+  const n = (o.parent && o.parent.name ? o.parent.name : o.name).toLowerCase() + ' ' + o.name.toLowerCase();
+  const m = o.material = o.material.clone();
+  m.metalness = 0.0; m.roughness = 0.6;
+  if (/pad|contato|antena_trilha/.test(n)) { m.metalness = 0.9; m.roughness = 0.3; }
+  else if (/bateria_402020/.test(n)) { m.metalness = 0.55; m.roughness = 0.38; }
+  else if (/aba|snap|cristal/.test(n)) { m.metalness = 0.8; m.roughness = 0.3; }
+  else if (/tampa|base|adesivo/.test(n)) { m.roughness = 0.55; }
+  else if (/hidrogel/.test(n)) { m.roughness = 0.25; }
+  else if (/janela/.test(n)) { m.transparent = true; m.opacity = 0.45; m.roughness = 0.05; m.depthWrite = false; }
+  else if (/led/.test(n)) { m.roughness = 0.2; }
+  else if (/^pcb/.test(n)) { m.roughness = 0.65; }
+});
+
+// vistas da PCB isolada: esconde o resto e anula a explosão
+const so_pcb = vista === 'pcb_topo' || vista === 'pcb_pele';
+const camadaDe = {}; cena.pecas.forEach(p => camadaDe[p.nome] = p.camada);
+if (so_pcb) root.traverse(o => { if (o.name in camadaDe && camadaDe[o.name] !== 'pcb') o.visible = false; });
+scene.add(root);
+
+// chão para sombra
+const chao = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000), new THREE.ShadowMaterial({ opacity: 0.16 }));
+chao.rotation.x = -Math.PI / 2; chao.receiveShadow = true;
+const bb = new THREE.Box3(); root.updateMatrixWorld(true); root.traverse(o => { if (o.isMesh && o.visible && (!o.parent || o.parent.visible)) bb.expandByObject(o); });
+chao.position.y = so_pcb ? -6 : bb.min.y - 6;
+scene.add(chao);
+
+// câmera
+const ctr = new THREE.Vector3(); bb.getCenter(ctr);
+let cam;
+if (so_pcb) {
+  const s = +P.get('meia') || 30, ar = W / H;
+  cam = new THREE.OrthographicCamera(-s * ar, s * ar, s, -s, 0.1, 1000);
+  if (vista === 'pcb_topo') { cam.position.set(0, 200, 0.001); }
+  else { cam.position.set(0, -200, 0.001); chao.visible = false; key.position.set(60, -140, 80); fill.position.set(-90, -40, -30); }
+  if (vista === 'pcb_topo') chao.visible = false;
+  cam.up.set(0, 0, -1);
+  cam.lookAt(0, 0, 0);
+} else {
+  cam = new THREE.PerspectiveCamera(+P.get('fov') || 20, W / H, 1, 3000);
+  const baixo = vista === 'explodida_baixo';
+  const dir = new THREE.Vector3(1.0, baixo ? -0.55 : 0.5, 1.25).normalize();
+  cam.position.copy(ctr).addScaledVector(dir, +P.get('dist') || 330);
+  cam.lookAt(ctr.x, ctr.y, ctr.z);
+  if (baixo) { key.position.set(60, -140, 80); fill.position.set(-90, -40, -30); chao.visible = false; }
+}
+renderer.render(scene, cam);
+
+// ---------- legendas ----------
+const ov = document.getElementById('ov'); ov.width = W; ov.height = H;
+const g = ov.getContext('2d');
+const cad2three = (p, dzExtra = 0) => new THREE.Vector3(p[0], p[2] + dzExtra, -p[1]);
+const proj = v => { const p = v.clone().project(cam); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
+function rotulo(txt, sub, anc, lado, yLab) {
+  const [ax, ay] = proj(anc);
+  const xLab = lado === 'e' ? W * 0.035 : W * 0.965;
+  g.strokeStyle = '#3c3a36'; g.lineWidth = W / 1100; g.fillStyle = '#3c3a36';
+  const xJ = lado === 'e' ? xLab + W * 0.25 : xLab - W * 0.25;
+  g.beginPath(); g.moveTo(ax, ay); g.lineTo(xJ, yLab); g.lineTo(lado === 'e' ? xLab + W*0.245 : xLab - W*0.245, yLab); g.stroke();
+  g.beginPath(); g.arc(ax, ay, W / 450, 0, 7); g.fill();
+  g.textAlign = lado === 'e' ? 'left' : 'right';
+  g.font = `600 ${Math.round(W / 62)}px DejaVu Sans`; g.fillText(txt, xLab, yLab - W / 220);
+  if (sub) { g.font = `${Math.round(W / 85)}px DejaVu Sans`; g.fillStyle = '#6b665e'; g.fillText(sub, xLab, yLab + W / 55); }
+}
+const A = n => cena.ancoras[n];
+if (vista === 'pcb_topo') {  // contorno tracejado da bateria (fica sobre esta face)
+  const [x0, y0, x1, y1] = cena.contorno_bateria, z = cena.dz.pcb + 0.8;
+  const c = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(q => proj(cad2three([q[0], q[1], z])));
+  g.setLineDash([W / 120, W / 160]); g.strokeStyle = '#d8d4cc'; g.lineWidth = W / 500;
+  g.beginPath(); c.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.stroke();
+  g.setLineDash([]); g.fillStyle = '#d8d4cc'; g.textAlign = 'center';
+  g.font = `${Math.round(W / 95)}px DejaVu Sans`;
+  const m = proj(cad2three([(x0 + x1) / 2, (y0 + y1) / 2, z]));
+  g.fillText('área da bateria (sem componentes)', m[0], m[1]);
+}
+// distribui legendas: lado pelo x da âncora na tela; altura pela ordem vertical das âncoras
+function legendasAuto(L) {
+  const it = L.map(r => { const v = cad2three(A(r.a)); const [x, y] = proj(v); return { r, v, x, y }; });
+  const ys = it.map(o => o.r.y).sort((a, b) => a - b);
+  for (const lado of ['e', 'd']) {
+    const g_ = it.filter(o => (o.r.lado === 'auto' ? (o.x < W / 2 ? 'e' : 'd') : o.r.lado) === lado);
+    const y0 = Math.min(...ys), y1 = Math.max(...ys), n = g_.length;
+    const slots = g_.map((_, i) => n === 1 ? (y0 + y1) / 2 : y0 + (y1 - y0) * i / (n - 1));
+    g_.sort((a, b) => a.y - b.y).forEach((o, i) => rotulo(o.r.t, o.r.s, o.v, lado, slots[i] * H));
+  }
+}
+if (legendas) legendasAuto(JSON.parse(P.get('rotulos') || '[]'));
+if (P.get('titulo')) {
+  g.textAlign = 'left'; g.fillStyle = '#2b2925';
+  g.font = `600 ${Math.round(W / 45)}px DejaVu Sans`; g.fillText(P.get('titulo'), W * 0.035, H * 0.05);
+  g.font = `${Math.round(W / 80)}px DejaVu Sans`; g.fillStyle = '#6b665e';
+  g.fillText(P.get('subtitulo') || '', W * 0.035, H * 0.05 + W / 40);
+}
+if (P.get('rodape')) {
+  g.textAlign = 'left'; g.fillStyle = '#6b665e'; g.font = `${Math.round(W / 95)}px DejaVu Sans`;
+  P.get('rodape').split('|').forEach((t, i) => g.fillText(t, W * 0.035, H * 0.955 + i * W / 70));
+}
+// compõe 3D + legendas num único canvas
+const out = document.createElement('canvas'); out.width = W; out.height = H;
+const o2 = out.getContext('2d'); o2.drawImage(renderer.domElement, 0, 0); o2.drawImage(ov, 0, 0);
+window.__png = out.toDataURL('image/png');
+window.__pronto = true;
+</script></body></html>

@@ -6,6 +6,8 @@
 #   estimativa     -> calculado pela equipe; premissa indicada
 #   nao_encontrado -> procurado no datasheet e ausente
 #   pendente       -> datasheet oficial ainda não acessado (ver nota_acesso)
+#   doc_interno    -> valor citado nos documentos da Limen, não conferido no datasheet
+#   provisorio     -> tamanho genérico só para a vista conceitual; NÃO é dado de fabricante
 #
 # Medidas em mm. "altura_max" é a altura máxima do encapsulamento (MAX do desenho mecânico).
 
@@ -44,9 +46,9 @@ componentes:
     fabricante: Analog Devices (Maxim)
     parte: MAX30208
     encapsulamento: {valor: null, status: pendente}
-    comprimento: {valor: null, status: pendente}
-    largura: {valor: null, status: pendente}
-    altura_max: {valor: null, status: pendente}
+    comprimento: {valor: 2.0, status: doc_interno}
+    largura: {valor: 2.0, status: doc_interno}
+    altura_max: {valor: 0.75, status: doc_interno}
     tensao: {valor: null, status: pendente}
     consumo_tipico: {valor: null, status: pendente}
     referencia_interna: "Documento Limen cita 2 x 2 x 0.75 mm, ±0.1 °C de 30 a 50 °C (não conferido no datasheet)"
@@ -80,9 +82,9 @@ componentes:
     fabricante: Analog Devices
     parte: ADXL362
     encapsulamento: {valor: null, status: pendente}
-    comprimento: {valor: null, status: pendente}
-    largura: {valor: null, status: pendente}
-    altura_max: {valor: null, status: pendente}
+    comprimento: {valor: 3.0, status: doc_interno}
+    largura: {valor: 3.25, status: doc_interno}
+    altura_max: {valor: 1.06, status: doc_interno}
     tensao: {valor: null, status: pendente}
     consumo_tipico: {valor: null, status: pendente}
     referencia_interna: "Documento Limen cita 3 x 3.25 x 1.06 mm, 1.8 µA a 100 Hz (não conferido)"
@@ -132,3 +134,132 @@ componentes:
     fonte:
       url: https://www.ti.com/lit/ds/symlink/bq2970.pdf
       revisao: "SLUSBU9I (Rev. I, ago/2024)"
+
+  # ---------------- PEÇAS PROVISÓRIAS (vista conceitual) ----------------
+  # Tamanhos genéricos para a vista explodida conceitual. Serão substituídos
+  # pelos dados dos datasheets oficiais quando os PDFs chegarem.
+
+  - id: nrf52832
+    funcao: processador_ble
+    papel: opcao_layout
+    fabricante: Nordic Semiconductor
+    parte: nRF52832 (WLCSP)
+    encapsulamento: {valor: "WLCSP", status: provisorio}
+    comprimento: {valor: 3.2, status: provisorio}
+    largura: {valor: 3.0, status: provisorio}
+    altura_max: {valor: 0.5, status: provisorio}
+    tensao: {valor: null, status: pendente}
+    consumo_tipico: {valor: null, status: pendente}
+    passivos_provisorios: 10
+    fonte: {url: "https://docs.nordicsemi.com (Product Specification nRF52832)"}
+
+  - id: cristal_32m
+    funcao: cristal_nrf52
+    fabricante: a definir
+    parte: cristal 32 MHz (exigido pelo nRF52)
+    comprimento: {valor: 2.0, status: provisorio}
+    largura: {valor: 1.6, status: provisorio}
+    altura_max: {valor: 0.6, status: provisorio}
+
+  - id: cristal_32k
+    funcao: cristal_nrf52
+    fabricante: a definir
+    parte: cristal 32,768 kHz
+    comprimento: {valor: 1.6, status: provisorio}
+    largura: {valor: 1.0, status: provisorio}
+    altura_max: {valor: 0.5, status: provisorio}
+
+  - id: indutor_nrf
+    funcao: indutor_dcdc_nrf52
+    fabricante: a definir
+    parte: indutor do DC/DC do nRF52
+    comprimento: {valor: 1.6, status: provisorio}
+    largura: {valor: 0.8, status: provisorio}
+    altura_max: {valor: 0.8, status: provisorio}
+
+  - id: indutor_bq25125
+    funcao: indutor_buck
+    fabricante: TDK
+    parte: GLFR1608T2R2M (2,2 µH), menor da tabela do BQ25125
+    comprimento: {valor: 1.6, status: verificado, pagina: 28, fonte: "datasheet BQ25125"}
+    largura: {valor: 0.8, status: verificado, pagina: 28, fonte: "datasheet BQ25125"}
+    altura_max: {valor: 0.8, status: verificado, pagina: 28, fonte: "datasheet BQ25125"}
+
+  - id: mosfet_protecao
+    funcao: mosfets_chg_dsg_bq2970
+    fabricante: a definir
+    parte: MOSFET N duplo (CHG + DSG)
+    comprimento: {valor: 1.6, status: provisorio}
+    largura: {valor: 1.6, status: provisorio}
+    altura_max: {valor: 0.5, status: provisorio}
+
+  - id: max30001
+    funcao: ecg_respiracao
+    papel: opcao_layout
+    fabricante: Analog Devices
+    parte: MAX30001 (WLP 30 esferas)
+    encapsulamento: {valor: "WLP 30 esferas", status: doc_interno}
+    comprimento: {valor: 2.8, status: provisorio}
+    largura: {valor: 2.8, status: provisorio}
+    altura_max: {valor: 0.65, status: provisorio}
+    consumo_tipico: {valor: "85 µW ECG; 158 µW bioimpedância", status: doc_interno}
+    passivos_provisorios: 10
+    fonte: {url: https://www.analog.com/media/en/technical-documentation/data-sheets/max30001.pdf}
+
+  - id: max86141
+    funcao: ppg_front_end
+    papel: opcao_layout
+    fabricante: Analog Devices
+    parte: MAX86141 (WLP)
+    comprimento: {valor: 2.048, status: doc_interno}
+    largura: {valor: 1.848, status: doc_interno}
+    altura_max: {valor: 0.65, status: provisorio}
+    passivos_provisorios: 6
+    fonte: {url: https://www.analog.com/media/en/technical-documentation/data-sheets/MAX86140-MAX86141.pdf}
+
+  - id: led_ppg
+    funcao: led_ppg
+    quantidade: 2
+    nota: "vermelho e infravermelho; modelo a escolher pela recomendação do datasheet do MAX86141"
+    comprimento: {valor: 1.6, status: provisorio}
+    largura: {valor: 0.8, status: provisorio}
+    altura_max: {valor: 0.6, status: provisorio}
+
+  - id: fotodiodo_ppg
+    funcao: fotodiodo_ppg
+    quantidade: 2
+    nota: "modelo a escolher pela recomendação do datasheet do MAX86141"
+    comprimento: {valor: 2.0, status: provisorio}
+    largura: {valor: 2.0, status: provisorio}
+    altura_max: {valor: 0.6, status: provisorio}
+
+  - id: passivo_0402
+    funcao: passivo
+    parte: resistor/capacitor 0402 (padrão EIA 1,0 x 0,5 mm)
+    comprimento: {valor: 1.0, status: provisorio}
+    largura: {valor: 0.5, status: provisorio}
+    altura_max: {valor: 0.5, status: provisorio}
+
+  - id: bateria_402020
+    funcao: bateria
+    papel: opcao_layout
+    parte: Li-Po 1S 402020 (pouch), proteção na PCB
+    comprimento: {valor: 20.0, status: doc_interno, nota: "referência dada pela Limen; sem ficha de fornecedor"}
+    largura: {valor: 20.0, status: doc_interno}
+    altura_max: {valor: 4.0, status: doc_interno}
+    folga_inchaco: {valor: 0.4, status: estimativa, nota: "10% da espessura"}
+
+  - id: antena_trilha
+    funcao: antena_ble
+    parte: antena em trilha na PCB (zona livre de cobre nas duas faces)
+    comprimento: {valor: 12.0, status: provisorio}
+    largura: {valor: 4.5, status: provisorio}
+    altura_max: {valor: 0.035, status: provisorio}
+
+  - id: contato_carga
+    funcao: contato_recarga_base
+    quantidade: 2
+    parte: pad dourado para pino pogo da base de recarga
+    comprimento: {valor: 2.5, status: provisorio}
+    largura: {valor: 2.5, status: provisorio}
+    altura_max: {valor: 0.05, status: provisorio}
