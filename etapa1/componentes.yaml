@@ -1,0 +1,134 @@
+# Limen Atlas - Etapa 1 - dados dos componentes
+# Estudo de volume, não é PCB pronta para fabricação.
+#
+# Convenção de status de cada dado:
+#   verificado     -> lido no datasheet oficial; fonte e página indicadas
+#   estimativa     -> calculado pela equipe; premissa indicada
+#   nao_encontrado -> procurado no datasheet e ausente
+#   pendente       -> datasheet oficial ainda não acessado (ver nota_acesso)
+#
+# Medidas em mm. "altura_max" é a altura máxima do encapsulamento (MAX do desenho mecânico).
+
+nota_acesso: >
+  analog.com e nordicsemi.com recusam download automático a partir desta sessão
+  (Akamai/Cloudflare). Itens da Analog Devices e da Nordic ficam "pendente" até
+  os PDFs oficiais serem fornecidos.
+
+componentes:
+
+  # ---------------- TEMPERATURA ----------------
+  - id: tmp117
+    funcao: temperatura_pele
+    papel: opcao_layout          # pior caso de volume entre TMP117 e MAX30208, a confirmar
+    fabricante: Texas Instruments
+    parte: TMP117 (DRV, WSON-6)
+    encapsulamento: {valor: "WSON-6 (DRV0006B), pad térmico exposto", status: verificado, pagina: 40}
+    comprimento: {valor: 2.10, nominal: 2.00, min: 1.90, status: verificado, pagina: 40}
+    largura:     {valor: 2.10, nominal: 2.00, min: 1.90, status: verificado, pagina: 40}
+    altura_max:  {valor: 0.80, status: verificado, pagina: 40}
+    tensao: {valor: "1.8 a 5.5 V (V+, -55 a 150 °C); 1.7 a 5.5 V (-55 a 70 °C)", status: verificado, pagina: 5}
+    consumo_tipico:
+      valor: "3.5 µA (1 Hz, sem média); 16 µA (1 Hz, média de 8); 1.25 µA standby; 0.15 µA shutdown"
+      status: verificado
+      pagina: 6
+    precisao: {valor: "±0.1 °C típ., ±0.2 °C máx. (-40 a 100 °C)", status: verificado, pagina: 6}
+    alternativa_encapsulamento: {valor: "DSBGA-6 (YBG) 1.518 x 0.98 x 0.531 mm máx.", status: verificado, pagina: 43}
+    passivos_datasheet: {valor: "1 x 0.1 µF bypass em V+ (+ pull-ups I2C)", status: verificado, pagina: [33, 35]}
+    fonte:
+      url: https://www.ti.com/lit/ds/symlink/tmp117.pdf
+      revisao: "SNOSD82D (Rev. D, set/2022)"
+
+  - id: max30208
+    funcao: temperatura_pele
+    papel: alternativa
+    fabricante: Analog Devices (Maxim)
+    parte: MAX30208
+    encapsulamento: {valor: null, status: pendente}
+    comprimento: {valor: null, status: pendente}
+    largura: {valor: null, status: pendente}
+    altura_max: {valor: null, status: pendente}
+    tensao: {valor: null, status: pendente}
+    consumo_tipico: {valor: null, status: pendente}
+    referencia_interna: "Documento Limen cita 2 x 2 x 0.75 mm, ±0.1 °C de 30 a 50 °C (não conferido no datasheet)"
+    fonte:
+      url: https://www.analog.com/media/en/technical-documentation/data-sheets/max30208.pdf
+
+  # ---------------- MOVIMENTO ----------------
+  - id: bma400
+    funcao: acelerometro
+    papel: alternativa
+    fabricante: Bosch Sensortec
+    parte: BMA400
+    encapsulamento: {valor: "LGA-12", status: verificado, pagina: 2}
+    comprimento: {valor: 2.00, status: verificado, pagina: 111}
+    largura:     {valor: 2.00, status: verificado, pagina: 111}
+    altura_max:  {valor: 1.00, status: verificado, pagina: 111,
+                  nota: "p.111 desenho: 1.00 MAX (0.82 nominal do corpo); p.2 cita 'height 0.95 mm'. Usado 1.00."}
+    tensao: {valor: "VDD 1.72 a 3.6 V (típ. 1.8); VDDIO 1.2 a 3.6 V", status: verificado, pagina: 9}
+    consumo_tipico:
+      valor: "14.5 µA modo normal OSR=3; 3.5 µA modo normal OSR=0; 850 nA low-power; 160 nA sleep (IDDsum)"
+      status: verificado
+      pagina: 9
+    passivos_datasheet: {valor: "2 x 100 nF (VDDIO pino 3, VDD pino 7)", status: verificado, pagina: 109}
+    fonte:
+      url: https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bma400-ds000.pdf
+      revisao: "BST-BMA400-DS000-14, Revision 2.3, 07/2025"
+
+  - id: adxl362
+    funcao: acelerometro
+    papel: opcao_layout
+    fabricante: Analog Devices
+    parte: ADXL362
+    encapsulamento: {valor: null, status: pendente}
+    comprimento: {valor: null, status: pendente}
+    largura: {valor: null, status: pendente}
+    altura_max: {valor: null, status: pendente}
+    tensao: {valor: null, status: pendente}
+    consumo_tipico: {valor: null, status: pendente}
+    referencia_interna: "Documento Limen cita 3 x 3.25 x 1.06 mm, 1.8 µA a 100 Hz (não conferido)"
+    fonte:
+      url: https://www.analog.com/media/en/technical-documentation/data-sheets/adxl362.pdf
+
+  # ---------------- ENERGIA ----------------
+  - id: bq25125
+    funcao: carregador_buck_ldo
+    papel: opcao_layout
+    nota_escolha: >
+      Recomendação (não decisão): carregador + buck + LDO/load switch num CI. A opção
+      Nordic nPM1100 ficou pendente por falta de acesso ao datasheet.
+    fabricante: Texas Instruments
+    parte: BQ25125 (YFP, DSBGA-25)
+    encapsulamento: {valor: "DSBGA-25 (YFP0025)", status: verificado, pagina: 70}
+    comprimento: {valor: 2.56, min: 2.50, status: verificado, pagina: 70}
+    largura:     {valor: 2.498, min: 2.438, status: verificado, pagina: 70}
+    altura_max:  {valor: 0.50, status: verificado, pagina: 70}
+    tensao: {valor: "Carga com VIN 3.4 a 5.5 V; VINLS 0.8 a 5.5 V (load switch), 2.2 a 5.5 V (LDO)", status: verificado, pagina: [1, 6]}
+    consumo_tipico:
+      valor: "0.7 µA bateria em High-Z sem PWM; 1.35 µA High-Z com PWM e LSLDO; 6.8 µA modo bateria ativo; 2 nA ship mode"
+      status: verificado
+      pagina: 8
+    passivos_datasheet:
+      valor: "indutor 2.2 µH (SW-SYS); 10 µF SYS; 4.7 µF PMID; 1 µF IN; 1 µF BAT; 1 µF LS/LDO; 1 µF VINLS; resistores ISET/ILIM/TS"
+      status: verificado
+      pagina: [28, 49]
+    indutor_menor_tabela: {valor: "2.2 µH, 1.6 x 0.8 x 0.8 mm (TDK GLFR1608T2R2M, 150 mA máx.)", status: verificado, pagina: 28}
+    fonte:
+      url: https://www.ti.com/lit/ds/symlink/bq25125.pdf
+      revisao: "SLUSDL9A (Rev. A, jan/2021)"
+
+  - id: bq2970
+    funcao: protecao_bateria
+    papel: opcao_layout
+    fabricante: Texas Instruments
+    parte: BQ2970 (DSE, WSON-6)
+    encapsulamento: {valor: "WSON-6 (DSE0006A)", status: verificado, pagina: 32}
+    comprimento: {valor: 1.55, nominal: 1.50, min: 1.45, status: verificado, pagina: 32}
+    largura:     {valor: 1.55, nominal: 1.50, min: 1.45, status: verificado, pagina: 32}
+    altura_max:  {valor: 0.80, status: verificado, pagina: 32}
+    tensao: {valor: "alimentado pela célula (BAT)", status: verificado, pagina: 4}
+    consumo_tipico: {valor: "4 µA NORMAL (BAT 3.8 V); 0.1 µA máx. power down", status: verificado, pagina: 5}
+    passivos_datasheet: {valor: "0.1 µF em BAT; 330 Ω; 2.2 kΩ em V-; 2 MOSFETs N externos (CHG e DSG)", status: verificado, pagina: [1, 4]}
+    mosfet_externo: {valor: "modelo não indicado no datasheet", status: nao_encontrado}
+    fonte:
+      url: https://www.ti.com/lit/ds/symlink/bq2970.pdf
+      revisao: "SLUSBU9I (Rev. I, ago/2024)"
